@@ -51,3 +51,40 @@ module "spoke2_network" {
 
   tags = var.tags
 }
+
+module "hub_to_spoke1" {
+  source = "./modules/peering"
+
+  peering_name        = "hub-to-spoke1"
+  resource_group_name = module.resource_group.resource_group_name
+
+  hub_vnet_name = module.hub_network.vnet_name
+  remote_vnet_id = module.spoke1_network.vnet_id
+}
+module "spoke1_to_hub" {
+  source = "./modules/peering"
+
+  peering_name        = "spoke1-to-hub"
+  resource_group_name = module.resource_group.resource_group_name
+
+  hub_vnet_name = module.spoke1_network.vnet_name
+  remote_vnet_id = module.hub_network.vnet_id
+}
+module "hub_to_spoke2" {
+  source = "./modules/peering"
+
+  peering_name        = "hub-to-spoke2"
+  resource_group_name = module.resource_group.resource_group_name
+
+  hub_vnet_name = module.hub_network.vnet_name
+  remote_vnet_id = module.spoke2_network.vnet_id
+}
+module "spoke2_to_hub" {
+  source = "./modules/peering"
+
+  peering_name        = "spoke2-to-hub"
+  resource_group_name = module.resource_group.resource_group_name
+
+  hub_vnet_name = module.spoke2_network.vnet_name
+  remote_vnet_id = module.hub_network.vnet_id
+}
