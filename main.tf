@@ -149,12 +149,13 @@ module "spoke1_route_table" {
   tags = var.tags
 
   routes = [
-    {
-      name                   = "default-route"
-      address_prefix         = "0.0.0.0/0"
-      next_hop_type          = "Internet"
-    }
-  ]
+  {
+    name                   = "default-route"
+    address_prefix         = "0.0.0.0/0"
+    next_hop_type          = "VirtualAppliance"
+    next_hop_in_ip_address = module.firewall.firewall_private_ip
+  }
+]
 }
 
 module "spoke2_route_table" {
@@ -169,12 +170,13 @@ module "spoke2_route_table" {
   tags = var.tags
 
   routes = [
-    {
-      name                   = "default-route"
-      address_prefix         = "0.0.0.0/0"
-      next_hop_type          = "Internet"
-    }
-  ]
+  {
+    name                   = "default-route"
+    address_prefix         = "0.0.0.0/0"
+    next_hop_type          = "VirtualAppliance"
+    next_hop_in_ip_address = module.firewall.firewall_private_ip
+  }
+]
 }
 
 module "firewall" {
