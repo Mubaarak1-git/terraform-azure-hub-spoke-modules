@@ -176,3 +176,18 @@ module "spoke2_route_table" {
     }
   ]
 }
+
+module "firewall" {
+  source = "./modules/firewall"
+
+  firewall_name       = "hub-firewall"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  firewall_subnet_id = module.hub_network.subnet_id
+
+  sku_name = "AZFW_VNet"
+  sku_tier = "Standard"
+
+  tags = var.tags
+}
