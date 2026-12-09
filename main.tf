@@ -88,3 +88,51 @@ module "spoke2_to_hub" {
   hub_vnet_name = module.spoke2_network.vnet_name
   remote_vnet_id = module.hub_network.vnet_id
 }
+
+module "spoke1_nsg" {
+  source = "./modules/nsg"
+
+  nsg_name            = "spoke1-nsg"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  tags = var.tags
+
+  security_rules = [
+    {
+      name                       = "Allow-RDP"
+      priority                   = 100
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "3389"
+      source_address_prefix      = "*"
+      destination_address_prefix = "*"
+    }
+  ]
+}
+
+module "spoke2_nsg" {
+  source = "./modules/nsg"
+
+  nsg_name            = "spoke2-nsg"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  tags = var.tags
+
+  security_rules = [
+    {
+      name                       = "Allow-SSH"
+      priority                   = 100
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "22"
+      source_address_prefix      = "*"
+      destination_address_prefix = "*"
+    }
+  ]
+}
