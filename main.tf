@@ -193,3 +193,17 @@ module "firewall" {
 
   tags = var.tags
 }
+
+module "bastion" {
+  source = "./modules/bastion"
+
+  bastion_name        = "hub-bastion"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  bastion_subnet_id = module.hub_network.subnet_id
+
+  sku = "Standard"
+
+  tags = var.tags
+}
