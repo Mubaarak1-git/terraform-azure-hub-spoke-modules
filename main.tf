@@ -240,3 +240,20 @@ module "windows_vm" {
 
   tags = var.tags
 }
+
+module "linux_vm" {
+  source = "./modules/linux-vm"
+
+  vm_name             = "linux-vm01"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  subnet_id = module.spoke2_network.subnet_id
+
+  vm_size = "Standard_B2s"
+
+  admin_username = var.admin_username
+  admin_password = var.admin_password
+
+  tags = var.tags
+}
