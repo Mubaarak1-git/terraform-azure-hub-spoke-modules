@@ -207,3 +207,19 @@ module "bastion" {
 
   tags = var.tags
 }
+
+module "storage" {
+  source = "./modules/storage"
+
+  storage_account_name = "hubspokestorage001"
+
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  account_tier             = "Standard"
+  account_replication_type = "LRS"
+
+  container_name = "project-data"
+
+  tags = var.tags
+}
