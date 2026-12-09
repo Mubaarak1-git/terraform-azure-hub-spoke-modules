@@ -136,3 +136,43 @@ module "spoke2_nsg" {
     }
   ]
 }
+
+module "spoke1_route_table" {
+  source = "./modules/route-table"
+
+  route_table_name    = "spoke1-rt"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  disable_bgp_route_propagation = false
+
+  tags = var.tags
+
+  routes = [
+    {
+      name                   = "default-route"
+      address_prefix         = "0.0.0.0/0"
+      next_hop_type          = "Internet"
+    }
+  ]
+}
+
+module "spoke2_route_table" {
+  source = "./modules/route-table"
+
+  route_table_name    = "spoke2-rt"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  disable_bgp_route_propagation = false
+
+  tags = var.tags
+
+  routes = [
+    {
+      name                   = "default-route"
+      address_prefix         = "0.0.0.0/0"
+      next_hop_type          = "Internet"
+    }
+  ]
+}
