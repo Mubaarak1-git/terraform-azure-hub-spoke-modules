@@ -223,3 +223,20 @@ module "storage" {
 
   tags = var.tags
 }
+
+module "windows_vm" {
+  source = "./modules/windows-vm"
+
+  vm_name             = "win-vm01"
+  resource_group_name = module.resource_group.resource_group_name
+  location            = var.location
+
+  subnet_id = module.spoke1_network.subnet_id
+
+  vm_size = "Standard_B2s"
+
+  admin_username = var.admin_username
+  admin_password = var.admin_password
+
+  tags = var.tags
+}
